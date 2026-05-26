@@ -18,13 +18,13 @@ package io.github.gitbucket.markedj.extension.gfm.alert;
 import io.github.gitbucket.markedj.token.Token;
 
 /**
- *
  * @author t.marx
  */
 public class GFMAlertStartToken implements Token {
-	protected static String TYPE = "GFMAlertStartToken";
-    
-	private GFMAlerts.Alert alert;
+
+    protected static String TYPE = "GFMAlertStartToken";
+
+    private GFMAlerts.Alert alert;
 
     public GFMAlertStartToken(String type) {
         this.alert = GFMAlerts.Alert.fromString(type);
@@ -32,10 +32,10 @@ public class GFMAlertStartToken implements Token {
 
     @Override
     public String getType() {
-        return TYPE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public GFMAlerts.Alert getNotification() {
-        return alert;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

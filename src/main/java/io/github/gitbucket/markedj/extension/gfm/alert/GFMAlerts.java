@@ -16,27 +16,16 @@
 package io.github.gitbucket.markedj.extension.gfm.alert;
 
 /**
- *
  * @author t.marx
  */
 public class GFMAlerts {
 
-	public enum Alert {
-		NOTE, TIP, IMPORTANT, WARNING, CAUTION;
+    public enum Alert {
 
-		public static Alert fromString(String s) {
-			switch (s) {
-				case "TIP":
-					return Alert.TIP;
-				case "IMPORTANT":
-					return Alert.IMPORTANT;
-				case "WARNING":
-					return Alert.WARNING;
-				case "CAUTION":
-					return Alert.CAUTION;
-				default:
-					return Alert.NOTE;
-			}
-		}
-	}
+        NOTE, TIP, IMPORTANT, WARNING, CAUTION;
+
+        public static Alert fromString(String s) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

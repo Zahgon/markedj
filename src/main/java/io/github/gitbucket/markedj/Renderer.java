@@ -6,155 +6,107 @@ public class Renderer {
 
     protected Options options;
 
-    public Renderer(Options options){
+    public Renderer(Options options) {
         this.options = options;
     }
 
-    public String code(String code, String lang, boolean escaped){
-        if(!isEmpty(lang)){
-            StringBuilder sb = new StringBuilder();
-            sb.append("<pre><code class=\"" + options.getLangPrefix() + escape(lang, true) + "\">");
-            if(escaped){
-                sb.append(code);
-            } else {
-                sb.append(escape(code, true));
-            }
-            sb.append("\n</code></pre>\n");
-            return sb.toString();
-        } else {
-            StringBuilder sb = new StringBuilder();
-            sb.append("<pre><code>");
-            if(escaped){
-                sb.append(code);
-            } else {
-                sb.append(escape(code, true));
-            }
-            sb.append("\n</code></pre>\n");
-            return sb.toString();
-        }
+    public String code(String code, String lang, boolean escaped) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String blockquote(String quote){
-        return "<blockquote>\n" + quote + "</blockquote>\n";
+    public String blockquote(String quote) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String html(String html){
-        return html;
+    public String html(String html) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String heading(String text, int level, String raw){
-        return "<h" + level + " id=\"" + options.getHeaderPrefix() +
-                raw.toLowerCase().replaceAll("[^\\w]+", "-") + "\">" + text + "</h" + level + ">\n";
+    public String heading(String text, int level, String raw) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String hr() {
-        return "<hr>\n";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String list(String body, boolean ordered){
-        String listType;
-        if(ordered){
-            listType = "ol";
-        } else {
-            listType = "ul";
-        }
-        return "<" + listType + ">\n" + body + "</" + listType + ">\n";
+    public String list(String body, boolean ordered) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String listitem(String text){
-        return "<li>" + text + "</li>\n";
+    public String listitem(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String paragraph(String text){
-        return "<p>" + text + "</p>\n";
+    public String paragraph(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String table(String header, String body){
-        return "<table>\n<thead>\n" + header + "</thead>\n<tbody>\n" + body + "</tbody>\n</table>\n";
+    public String table(String header, String body) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String tablerow(String content){
-        return "<tr>\n" + content + "</tr>\n";
+    public String tablerow(String content) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String tablecell(String content, TableCellFlags flags){
-        String cellType;
-        if(flags.isHeader()){
-            cellType = "th";
-        } else {
-            cellType = "td";
-        }
-
-        String align = flags.getAlign();
-        if(align != null){
-            return "<" + cellType + " style=\"text-align: " + align + "\">" + content + "</" + cellType + ">\n";
-        } else {
-            return "<" + cellType + ">" + content + "</" + cellType + ">\n";
-        }
+    public String tablecell(String content, TableCellFlags flags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String strong(String text){
-        return "<strong>" + text + "</strong>";
+    public String strong(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String em(String text){
-        return "<em>" + text + "</em>";
+    public String em(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String codespan(String text){
-        return "<code>" + text + "</code>";
+    public String codespan(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String br(){
-        return "<br>";
+    public String br() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String del(String text){
-        return "<del>" + text + "</del>";
+    public String del(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String link(String href, String title, String text){
-        String titleAttr = "";
-        if(title != null){
-            titleAttr = " title=\"" + title + "\"";
-        }
-
-        return "<a href=\"" + href + "\"" + titleAttr + ">" + text + "</a>";
+    public String link(String href, String title, String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String image(String href, String title, String text){
-        String titleAttr = "";
-        if(title != null){
-            titleAttr = " title=\"" + title + "\"";
-        }
-
-        return "<img src=\"" + href + "\" alt=\"" + text + "\"" + titleAttr + ">";
+    public String image(String href, String title, String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String nolink(String text){
-        return escape(text);
+    public String nolink(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public String text(String text){
-        return text;
+    public String text(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class TableCellFlags {
+
         private boolean header;
+
         private String align;
 
-        public TableCellFlags(boolean header, String align){
+        public TableCellFlags(boolean header, String align) {
             this.header = header;
             this.align = align;
         }
 
         public boolean isHeader() {
-            return header;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getAlign() {
-            return align;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

@@ -18,15 +18,14 @@ package io.github.gitbucket.markedj.extension.gfm.alert;
 import io.github.gitbucket.markedj.token.Token;
 
 /**
- *
  * @author t.marx
  */
 public class GFMAlertEndToken implements Token {
-	
-	public static String TYPE = "GFMAlertEndToken";
-	
+
+    public static String TYPE = "GFMAlertEndToken";
+
     @Override
     public String getType() {
-        return TYPE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

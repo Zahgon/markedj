@@ -19,30 +19,28 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- *
  * @author t.marx
  */
 public class GFMAlertOptions {
 
-	private final Map<GFMAlerts.Alert, String> titles = new HashMap<>();
-	
-	/**
-	 * Creates the options with default titles.
-	 */
-	public GFMAlertOptions () {
-		titles.put(GFMAlerts.Alert.TIP, "Tip");
-		titles.put(GFMAlerts.Alert.NOTE, "Note");
-		titles.put(GFMAlerts.Alert.IMPORTANT, "Important");
-		titles.put(GFMAlerts.Alert.WARNING, "Warning");
-		titles.put(GFMAlerts.Alert.CAUTION, "Caution");
-	}
-	
-	public String getTitle (GFMAlerts.Alert alert) {
-		return titles.get(alert);
-	}
-	
-	public void setTitle (GFMAlerts.Alert alert, String title) {
-		titles.put(alert, title);
-	}
+    private final Map<GFMAlerts.Alert, String> titles = new HashMap<>();
 
+    /**
+     * Creates the options with default titles.
+     */
+    public GFMAlertOptions() {
+        titles.put(GFMAlerts.Alert.TIP, "Tip");
+        titles.put(GFMAlerts.Alert.NOTE, "Note");
+        titles.put(GFMAlerts.Alert.IMPORTANT, "Important");
+        titles.put(GFMAlerts.Alert.WARNING, "Warning");
+        titles.put(GFMAlerts.Alert.CAUTION, "Caution");
+    }
+
+    public String getTitle(GFMAlerts.Alert alert) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setTitle(GFMAlerts.Alert alert, String title) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

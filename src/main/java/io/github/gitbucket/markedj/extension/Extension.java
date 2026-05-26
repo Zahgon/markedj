@@ -20,32 +20,33 @@ import io.github.gitbucket.markedj.Parser;
 import java.util.function.Function;
 
 /**
- *
  * @author t.marx
  */
 public interface Extension {
-	
-	public LexResult lex(String source, final Lexer.LexerContext context, final TokenConsumer consumer);
-	
-	public boolean handlesToken (final String token);
-	
-	public String parse (Parser.ParserContext context, Function<Parser.ParserContext, String> tok);
-	
-	public static class LexResult {
-		private final String source;
-		private final boolean matches;
 
-		public LexResult(String source, boolean matches) {
-			this.source = source;
-			this.matches = matches;
-		}
+    public LexResult lex(String source, final Lexer.LexerContext context, final TokenConsumer consumer);
 
-		public String getSource() {
-			return source;
-		}
+    public boolean handlesToken(final String token);
 
-		public boolean matches() {
-			return matches;
-		}
-	}
+    public String parse(Parser.ParserContext context, Function<Parser.ParserContext, String> tok);
+
+    public static class LexResult {
+
+        private final String source;
+
+        private final boolean matches;
+
+        public LexResult(String source, boolean matches) {
+            this.source = source;
+            this.matches = matches;
+        }
+
+        public String getSource() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public boolean matches() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -3,30 +3,31 @@ package io.github.gitbucket.markedj.token;
 public class CodeToken implements Token {
 
     private String code;
+
     private String lang;
+
     private boolean escaped;
 
-    public CodeToken(String code, String lang, boolean escaped){
+    public CodeToken(String code, String lang, boolean escaped) {
         this.code = code;
         this.lang = lang;
         this.escaped = escaped;
     }
 
     public String getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLang() {
-        return lang;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEscaped() {
-        return escaped;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getType() {
-        return "CodeToken";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

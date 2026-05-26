@@ -10,23 +10,11 @@ public class FindAllRule implements Rule {
 
     private Pattern pattern;
 
-    public FindAllRule(String regex){
+    public FindAllRule(String regex) {
         this.pattern = Pattern.compile(regex);
     }
 
     public List<String> exec(String src) {
-        try {
-            Matcher matcher = pattern.matcher(src);
-            List<String> result = new ArrayList<>();
-            while (matcher.find()) {
-                result.add(matcher.group(0));
-            }
-            if (!result.isEmpty()) {
-                return result;
-            }
-        } catch(StackOverflowError e){
-            // ignore
-        }
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

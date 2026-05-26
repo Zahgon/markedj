@@ -4,17 +4,16 @@ public class ListStartToken implements Token {
 
     private boolean orderd;
 
-    public ListStartToken(boolean orderd){
+    public ListStartToken(boolean orderd) {
         this.orderd = orderd;
     }
 
     public boolean isOrderd() {
-        return orderd;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getType() {
-        return "ListStartToken";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

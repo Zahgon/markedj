@@ -18,22 +18,12 @@ package io.github.gitbucket.markedj.extension.gfm.alert;
 import java.util.Locale;
 
 /**
- *
  * @author t.marx
  */
 public class DefaultGFMAlertRenderer implements GFMAlertRenderer {
 
-	@Override
-	public String render(GFMAlertOptions options, String message, GFMAlerts.Alert alert) {
-		if (!message.startsWith("<p>")) {
-			message = String.format("<p>%s</p>", message);
-		}
-		
-        return String.format("<div class=\"markdown-alert markdown-alert-%s\"><p class=\"markdown-alert-title\">%s</p>\n%s</div>", 
-				alert.name().toLowerCase(Locale.ENGLISH), 
-				options.getTitle(alert),
-				message
-		);
-	}
-	
+    @Override
+    public String render(GFMAlertOptions options, String message, GFMAlerts.Alert alert) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

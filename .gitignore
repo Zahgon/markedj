@@ -21,3 +21,7 @@ hs_err_pid*
 .settings
 .classpath
 .project
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

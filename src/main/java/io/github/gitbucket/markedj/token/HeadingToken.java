@@ -3,24 +3,24 @@ package io.github.gitbucket.markedj.token;
 public class HeadingToken implements Token {
 
     private int depth;
+
     private String text;
 
-    public HeadingToken(int depth, String text){
+    public HeadingToken(int depth, String text) {
         this.depth = depth;
         this.text = text;
     }
 
     public int getDepth() {
-        return depth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getType() {
-        return "HeadingToken";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

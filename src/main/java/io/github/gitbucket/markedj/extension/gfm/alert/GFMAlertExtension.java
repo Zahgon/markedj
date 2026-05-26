@@ -29,79 +29,50 @@ import java.util.Map;
 import java.util.function.Function;
 
 /**
- *
  * @author t.marx
  */
 public class GFMAlertExtension implements Extension {
 
-	public static String EXPRESSION = "(?s)(?m)\\A^> \\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\\](.+?)(^\n|\\Z)";
+    public static String EXPRESSION = "(?s)(?m)\\A^> \\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\\](.+?)(^\n|\\Z)";
 
-	private static final Rule RULE = new FindFirstRule(EXPRESSION);	
-	
-	private GFMAlertRenderer renderer = new DefaultGFMAlertRenderer();
-	
-	private GFMAlertOptions options;
+    private static final Rule RULE = new FindFirstRule(EXPRESSION);
 
-	public GFMAlertExtension () {
-		this(new GFMAlertOptions());
-	}
-	
-	public GFMAlertExtension (GFMAlertOptions options) {
-		this.options = options;
-	}
-	
-	public void setRenderer (GFMAlertRenderer renderer) {
-		this.renderer = renderer;
-	}
-	
-	public void setOptions (GFMAlertOptions options) {
-		this.options = options;
-	}
-	
-	
-	@Override
-	public LexResult lex(String source, final Lexer.LexerContext context, final TokenConsumer consumer) {
-		List<String> cap = RULE.exec(source);
-		boolean tokenFound = false;
-		if (!cap.isEmpty()) {
-			// we have detected several contiguous lines of notifications
-			// ensure that all are of same kind
-			String allNotificationsLines = cap.get(0);
-			
-			String content = cap.get(2);
-			
-			content = content.replaceAll("(?m)^ *> ?", "");
+    private GFMAlertRenderer renderer = new DefaultGFMAlertRenderer();
 
-			source = source.substring(allNotificationsLines.length());
-			context.pushToken(new GFMAlertStartToken(cap.get(1)));
-			consumer.token(content, false, false, context);
-			context.pushToken(new GFMAlertEndToken());
-			
-			tokenFound = true;
-		}
-		return new LexResult(source, tokenFound);
-	}
+    private GFMAlertOptions options;
 
-	@Override
-	public boolean handlesToken(String token) {
-		return GFMAlertStartToken.TYPE.equals(token);
-	}
+    public GFMAlertExtension() {
+        this(new GFMAlertOptions());
+    }
 
-	@Override
-	public String parse(Parser.ParserContext context, Function<Parser.ParserContext, String> tok) {
-		GFMAlertStartToken t = (GFMAlertStartToken) context.currentToken();
-		StringBuilder body = new StringBuilder();
-		while (true) {
-			Token n = context.nextToken();
-			if (n == null || n.getType().equals(GFMAlertEndToken.TYPE)) {
-				break;
-			}
-			body.append(tok.apply(context));
-		}
-		return render(body.toString(), t.getNotification());
-	}
-	
-	private String render(String message, GFMAlerts.Alert alert) {
-		return renderer.render(options, message, alert);
+    public GFMAlertExtension(GFMAlertOptions options) {
+        this.options = options;
+    }
+
+    public void setRenderer(GFMAlertRenderer renderer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setOptions(GFMAlertOptions options) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public LexResult lex(String source, final Lexer.LexerContext context, final TokenConsumer consumer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean handlesToken(String token) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String parse(Parser.ParserContext context, Function<Parser.ParserContext, String> tok) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private String render(String message, GFMAlerts.Alert alert) {
+        return renderer.render(options, message, alert);
     }
 }
